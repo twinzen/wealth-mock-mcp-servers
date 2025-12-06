@@ -1,0 +1,314 @@
+:root {
+    --hsbc-red: #db0011;
+    --hsbc-mid: #f5f5f5;
+    --hsbc-dark: #1d1d1d;
+    --hsbc-slate: #464646;
+    --hsbc-border: #e0e0e0;
+    --success: #0b8457;
+    --danger: #b00020;
+    --font-base: 'Source Sans 3', Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-base);
+    background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%);
+    color: var(--hsbc-dark);
+}
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 3rem;
+    background: #ffffff;
+    border-bottom: 4px solid var(--hsbc-red);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    background: var(--hsbc-red);
+    color: white;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 1px;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.brand-name {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--hsbc-dark);
+}
+
+.brand-tag {
+    color: var(--hsbc-slate);
+    font-size: 0.85rem;
+}
+
+.main-nav {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--hsbc-dark);
+    font-weight: 600;
+    position: relative;
+}
+
+.main-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -0.4rem;
+    width: 100%;
+    height: 3px;
+    background: var(--hsbc-red);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.2s ease;
+}
+
+.main-nav a:hover::after,
+.main-nav a:focus::after {
+    transform: scaleX(1);
+}
+
+.content {
+    padding: 2.5rem 3rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 20px 45px rgba(49, 53, 59, 0.08);
+    padding: 2.5rem;
+    border: 1px solid rgba(220, 220, 220, 0.6);
+}
+
+.section-header {
+    border-left: 6px solid var(--hsbc-red);
+    padding-left: 1.2rem;
+    margin-bottom: 1.8rem;
+}
+
+.section-header h2 {
+    margin: 0;
+    font-size: 1.9rem;
+    font-weight: 700;
+}
+
+.section-subtitle {
+    color: var(--hsbc-slate);
+    margin-top: 0.35rem;
+    font-size: 0.95rem;
+}
+
+.grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.two-columns {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.three-columns {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.panel {
+    border: 1px solid var(--hsbc-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.panel h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--hsbc-dark);
+}
+
+.panel-copy {
+    margin: -0.3rem 0 0.4rem;
+    color: var(--hsbc-slate);
+    font-size: 0.9rem;
+}
+
+.panel.accent {
+    background: linear-gradient(135deg, rgba(219,0,17,0.08) 0%, rgba(255,255,255,0.8) 100%);
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.field-label {
+    font-weight: 600;
+    color: var(--hsbc-slate);
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+    padding: 0.65rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--hsbc-border);
+    font: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--hsbc-red);
+    box-shadow: 0 0 0 3px rgba(219, 0, 17, 0.1);
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    border: none;
+    border-radius: 24px;
+    padding: 0.65rem 1.4rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button.primary {
+    background: var(--hsbc-red);
+    color: #fff;
+    box-shadow: 0 12px 24px rgba(219,0,17,0.18);
+}
+
+button.secondary {
+    background: var(--hsbc-dark);
+    color: #fff;
+}
+
+button.danger {
+    background: var(--danger);
+    color: #fff;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.result {
+    background: #fafafa;
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    border: 1px dashed rgba(0,0,0,0.08);
+    min-height: 60px;
+    font-size: 0.92rem;
+    overflow-x: auto;
+}
+
+.result pre {
+    margin: 0;
+    font-family: 'Source Code Pro', monospace;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.table thead {
+    background: rgba(219, 0, 17, 0.08);
+    color: var(--hsbc-dark);
+}
+
+.table th,
+.table td {
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--hsbc-border);
+    text-align: left;
+}
+
+.alert {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin: 0;
+}
+
+.alert.success {
+    background: rgba(11, 132, 87, 0.12);
+    color: var(--success);
+    border: 1px solid rgba(11, 132, 87, 0.4);
+}
+
+.alert.error {
+    background: rgba(176, 0, 32, 0.12);
+    color: var(--danger);
+    border: 1px solid rgba(176, 0, 32, 0.4);
+}
+
+.footer {
+    text-align: center;
+    padding: 2rem 1rem 3rem;
+    color: var(--hsbc-slate);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .content {
+        padding: 1.5rem;
+    }
+}
