@@ -1,9 +1,11 @@
 package com.hsbc.gpbw.ai.wealth.mock.mcp.controller;
 
 import com.hsbc.gpbw.ai.wealth.mock.mcp.dto.MarketDataResponse;
+import com.hsbc.gpbw.ai.wealth.mock.mcp.dto.StockPriceHistoryPointResponse;
 import com.hsbc.gpbw.ai.wealth.mock.mcp.service.MarketDataService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -36,5 +38,11 @@ public class MarketDataController {
         }
 
         return marketDataService.getRealTimePrices(symbolList);
+    }
+
+    @GetMapping("/{symbol}/history")
+    public List<StockPriceHistoryPointResponse> getPriceHistory(@PathVariable String symbol,
+                                                                  @RequestParam(defaultValue = "90") int days) {
+        return marketDataService.getPriceHistory(symbol, days);
     }
 }

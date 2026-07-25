@@ -128,6 +128,87 @@ const initMarketOverview = () => {
             setResult('market-data', markup);
         }, 'market-data'),
     );
+
+    document.getElementById('btn-price-history').addEventListener('click', () =>
+        withErrorHandling(async () => {
+            const symbol = document.getElementById('history-symbol').value.trim();
+            if (!symbol) {
+                setResult('price-history', 'Please enter a symbol.', 'error');
+                return;
+            }
+            const days = document.getElementById('history-days').value || '90';
+            const params = new URLSearchParams({ days });
+            const data = await fetchJson(`/api/market-data/${encodeURIComponent(symbol)}/history?${params.toString()}`);
+            const markup = renderTable(data, [
+                { label: 'Date', key: 'priceDate' },
+                { label: 'Open', key: 'open', format: (v) => formatCurrency(v) },
+                { label: 'High', key: 'high', format: (v) => formatCurrency(v) },
+                { label: 'Low', key: 'low', format: (v) => formatCurrency(v) },
+                { label: 'Close', key: 'close', format: (v) => formatCurrency(v) },
+                {
+                    label: 'Volume',
+                    key: 'volume',
+                    format: (v) => (v == null ? '-' : Number(v).toLocaleString('en-US')),
+                },
+            ]);
+            setResult('price-history', markup);
+        }, 'price-history'),
+    );
+};
+
+const renderResearchReport = (data) => {
+    const ratingClass = `badge-${(data.rating || '').toLowerCase()}`;
+    const container = document.createElement('div');
+    container.innerHTML = `
+        <div class="research-header">
+            <div>
+                <strong>${data.symbol}</strong> &mdash; ${data.companyName ?? ''}
+                <div class="panel-copy">Analyst: ${data.analystFirm ?? '-'} &middot; Report Date: ${data.reportDate ?? '-'}</div>
+            </div>
+            <div class="research-rating">
+                <span class="badge ${ratingClass}">${data.rating ?? '-'}</span>
+                <div class="panel-copy">Target Price: ${formatCurrency(data.targetPrice)}</div>
+            </div>
+        </div>
+        <p>${data.summary ?? ''}</p>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Market Cap</th>
+                    <th>P/E Ratio</th>
+                    <th>EPS (TTM)</th>
+                    <th>Dividend Yield</th>
+                    <th>52W High</th>
+                    <th>52W Low</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>${formatCurrency(data.marketCap)}</td>
+                    <td>${data.peRatio ?? '-'}</td>
+                    <td>${data.epsTtm ?? '-'}</td>
+                    <td>${data.dividendYieldPercent != null ? `${data.dividendYieldPercent}%` : '-'}</td>
+                    <td>${formatCurrency(data.weekHigh52)}</td>
+                    <td>${formatCurrency(data.weekLow52)}</td>
+                </tr>
+            </tbody>
+        </table>
+    `;
+    return container;
+};
+
+const initResearch = () => {
+    document.getElementById('btn-research-report').addEventListener('click', () =>
+        withErrorHandling(async () => {
+            const symbol = document.getElementById('research-symbol').value.trim();
+            if (!symbol) {
+                setResult('research-report', 'Please enter a symbol.', 'error');
+                return;
+            }
+            const data = await fetchJson(`/api/research/${encodeURIComponent(symbol)}`);
+            setResult('research-report', renderResearchReport(data));
+        }, 'research-report'),
+    );
 };
 
 const initTradingDesk = () => {
@@ -341,6 +422,7 @@ const initFooterYear = () => {
 
 const init = () => {
     initMarketOverview();
+    initResearch();
     initTradingDesk();
     initPortfolio();
     initFinancialPlanning();

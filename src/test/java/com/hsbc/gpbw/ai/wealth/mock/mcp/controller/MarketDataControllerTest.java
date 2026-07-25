@@ -1,6 +1,7 @@
 package com.hsbc.gpbw.ai.wealth.mock.mcp.controller;
 
 import com.hsbc.gpbw.ai.wealth.mock.mcp.dto.MarketDataResponse;
+import com.hsbc.gpbw.ai.wealth.mock.mcp.dto.StockPriceHistoryPointResponse;
 import com.hsbc.gpbw.ai.wealth.mock.mcp.service.MarketDataService;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -74,5 +75,39 @@ class MarketDataControllerTest {
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").value("A maximum of 10 symbols is supported"));
+    }
+
+    @Test
+    void getPriceHistoryReturnsPoints() throws Exception {
+        List<StockPriceHistoryPointResponse> history = List.of(
+                StockPriceHistoryPointResponse.builder()
+                        .priceDate(java.time.LocalDate.of(2026, 7, 1))
+                        .open(BigDecimal.TEN)
+                        .high(BigDecimal.valueOf(11))
+                        .low(BigDecimal.valueOf(9))
+                        .close(BigDecimal.TEN)
+                        .volume(1_500_000L)
+                        .build()
+        );
+        Mockito.when(marketDataService.getPriceHistory("AAPL", 90)).thenReturn(history);
+
+        mockMvc.perform(get("/api/market-data/AAPL/history").accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].close").value(10))
+                .andExpect(jsonPath("$[0].volume").value(1_500_000));
+
+        Mockito.verify(marketDataService).getPriceHistory("AAPL", 90);
+    }
+
+    @Test
+    void getPriceHistoryWithCustomDaysDelegatesToService() throws Exception {
+        Mockito.when(marketDataService.getPriceHistory("AAPL", 30)).thenReturn(List.of());
+
+        mockMvc.perform(get("/api/market-data/AAPL/history")
+                        .param("days", "30")
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk());
+
+        Mockito.verify(marketDataService).getPriceHistory("AAPL", 30);
     }
 }

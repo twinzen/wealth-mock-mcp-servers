@@ -4,6 +4,7 @@ import com.hsbc.gpbw.ai.wealth.mock.mcp.mcp.tools.FinancialPlanningMcpTools;
 import com.hsbc.gpbw.ai.wealth.mock.mcp.mcp.tools.MarketDataMcpTools;
 import com.hsbc.gpbw.ai.wealth.mock.mcp.mcp.tools.PortfolioMcpTools;
 import com.hsbc.gpbw.ai.wealth.mock.mcp.mcp.tools.ProductMcpTools;
+import com.hsbc.gpbw.ai.wealth.mock.mcp.mcp.tools.ResearchMcpTools;
 import com.hsbc.gpbw.ai.wealth.mock.mcp.mcp.tools.TradingMcpTools;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.modelcontextprotocol.server.McpServer;
@@ -63,6 +64,11 @@ public class McpServerConfiguration {
     }
 
     @Bean
+    public ToolCallbackProvider researchToolCallbackProvider(ResearchMcpTools researchMcpTools) {
+        return MethodToolCallbackProvider.builder().toolObjects(researchMcpTools).build();
+    }
+
+    @Bean
     public RouterFunction<ServerResponse> tradingMcpRouterFunction(ToolCallbackProvider tradingToolCallbackProvider) {
         return createSyncStreamableEndpoint("/mcp/trading", "trading-mcp-server",
                 "Trading operations for wealth order management.", tradingToolCallbackProvider);
@@ -91,7 +97,13 @@ public class McpServerConfiguration {
     @Bean
     public RouterFunction<ServerResponse> marketDataMcpRouterFunction(ToolCallbackProvider marketDataToolCallbackProvider) {
         return createSyncStreamableEndpoint("/mcp/market-data", "market-data-mcp-server",
-                "Market data quote retrieval.", marketDataToolCallbackProvider);
+                "Market data quote and price history retrieval.", marketDataToolCallbackProvider);
+    }
+
+    @Bean
+    public RouterFunction<ServerResponse> researchMcpRouterFunction(ToolCallbackProvider researchToolCallbackProvider) {
+        return createSyncStreamableEndpoint("/mcp/research", "research-mcp-server",
+                "Analyst research report retrieval.", researchToolCallbackProvider);
     }
 
     private RouterFunction<ServerResponse> createSyncStreamableEndpoint(String endpoint,

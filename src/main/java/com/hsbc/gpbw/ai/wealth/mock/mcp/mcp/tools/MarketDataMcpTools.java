@@ -1,6 +1,7 @@
 package com.hsbc.gpbw.ai.wealth.mock.mcp.mcp.tools;
 
 import com.hsbc.gpbw.ai.wealth.mock.mcp.dto.MarketDataResponse;
+import com.hsbc.gpbw.ai.wealth.mock.mcp.dto.StockPriceHistoryPointResponse;
 import com.hsbc.gpbw.ai.wealth.mock.mcp.service.MarketDataService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.tool.annotation.Tool;
@@ -25,5 +26,11 @@ public class MarketDataMcpTools {
                 .limit(10)
                 .toList();
         return marketDataService.getRealTimePrices(symbols);
+    }
+
+    @Tool(name = "get_stock_price_history", description = "Retrieve daily OHLCV price history for a stock over the trailing period (default 90 days, max 90 days / ~3 months).")
+    public List<StockPriceHistoryPointResponse> getStockPriceHistory(String symbol, Integer days) {
+        int effectiveDays = days != null ? days : 90;
+        return marketDataService.getPriceHistory(symbol, effectiveDays);
     }
 }

@@ -294,6 +294,45 @@ button:hover {
     border: 1px solid rgba(176, 0, 32, 0.4);
 }
 
+.badge {
+    display: inline-block;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+}
+
+.badge-buy {
+    background: rgba(11, 132, 87, 0.15);
+    color: var(--success);
+    border: 1px solid rgba(11, 132, 87, 0.4);
+}
+
+.badge-hold {
+    background: rgba(184, 134, 11, 0.15);
+    color: #8a6100;
+    border: 1px solid rgba(184, 134, 11, 0.4);
+}
+
+.badge-sell {
+    background: rgba(176, 0, 32, 0.12);
+    color: var(--danger);
+    border: 1px solid rgba(176, 0, 32, 0.4);
+}
+
+.research-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.research-rating {
+    text-align: right;
+}
+
 .footer {
     text-align: center;
     padding: 2rem 1rem 3rem;

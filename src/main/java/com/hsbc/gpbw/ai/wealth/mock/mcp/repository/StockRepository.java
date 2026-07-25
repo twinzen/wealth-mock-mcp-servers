@@ -10,5 +10,7 @@ public interface StockRepository extends JpaRepository<Stock, Long> {
 
     Optional<Stock> findBySymbolIgnoreCase(String symbol);
 
+    boolean existsBySymbolIgnoreCase(String symbol);
+
     List<Stock> findTop10ByOrderBySymbolAsc();
 }

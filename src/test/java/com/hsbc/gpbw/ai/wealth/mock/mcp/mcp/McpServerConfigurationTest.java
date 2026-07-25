@@ -5,11 +5,13 @@ import com.hsbc.gpbw.ai.wealth.mock.mcp.mcp.tools.FinancialPlanningMcpTools;
 import com.hsbc.gpbw.ai.wealth.mock.mcp.mcp.tools.MarketDataMcpTools;
 import com.hsbc.gpbw.ai.wealth.mock.mcp.mcp.tools.PortfolioMcpTools;
 import com.hsbc.gpbw.ai.wealth.mock.mcp.mcp.tools.ProductMcpTools;
+import com.hsbc.gpbw.ai.wealth.mock.mcp.mcp.tools.ResearchMcpTools;
 import com.hsbc.gpbw.ai.wealth.mock.mcp.mcp.tools.TradingMcpTools;
 import com.hsbc.gpbw.ai.wealth.mock.mcp.service.FinancialPlanningService;
 import com.hsbc.gpbw.ai.wealth.mock.mcp.service.MarketDataService;
 import com.hsbc.gpbw.ai.wealth.mock.mcp.service.PortfolioService;
 import com.hsbc.gpbw.ai.wealth.mock.mcp.service.ProductService;
+import com.hsbc.gpbw.ai.wealth.mock.mcp.service.ResearchService;
 import com.hsbc.gpbw.ai.wealth.mock.mcp.service.TradingService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -48,18 +50,21 @@ class McpServerConfigurationTest {
         ToolCallbackProvider portfolioProvider = configuration.portfolioToolCallbackProvider(new PortfolioMcpTools(mock(PortfolioService.class)));
         ToolCallbackProvider financialProvider = configuration.financialPlanningToolCallbackProvider(new FinancialPlanningMcpTools(mock(FinancialPlanningService.class)));
         ToolCallbackProvider marketProvider = configuration.marketDataToolCallbackProvider(new MarketDataMcpTools(mock(MarketDataService.class)));
+        ToolCallbackProvider researchProvider = configuration.researchToolCallbackProvider(new ResearchMcpTools(mock(ResearchService.class)));
 
         RouterFunction<ServerResponse> tradingRouter = configuration.tradingMcpRouterFunction(tradingProvider);
         RouterFunction<ServerResponse> productRouter = configuration.productMcpRouterFunction(productProvider);
         RouterFunction<ServerResponse> portfolioRouter = configuration.portfolioMcpRouterFunction(portfolioProvider);
         RouterFunction<ServerResponse> financialRouter = configuration.financialPlanningMcpRouterFunction(financialProvider);
         RouterFunction<ServerResponse> marketRouter = configuration.marketDataMcpRouterFunction(marketProvider);
+        RouterFunction<ServerResponse> researchRouter = configuration.researchMcpRouterFunction(researchProvider);
 
         assertThat(tradingRouter).isNotNull();
         assertThat(productRouter).isNotNull();
         assertThat(portfolioRouter).isNotNull();
         assertThat(financialRouter).isNotNull();
         assertThat(marketRouter).isNotNull();
+        assertThat(researchRouter).isNotNull();
     }
 
     @Test

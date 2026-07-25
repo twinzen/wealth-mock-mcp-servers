@@ -1,6 +1,7 @@
 package com.hsbc.gpbw.ai.wealth.mock.mcp.mcp.tools;
 
 import com.hsbc.gpbw.ai.wealth.mock.mcp.dto.MarketDataResponse;
+import com.hsbc.gpbw.ai.wealth.mock.mcp.dto.StockPriceHistoryPointResponse;
 import com.hsbc.gpbw.ai.wealth.mock.mcp.service.MarketDataService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -38,5 +39,26 @@ class MarketDataMcpToolsTest {
         ArgumentCaptor<List<String>> captor = ArgumentCaptor.forClass(List.class);
         verify(marketDataService).getRealTimePrices(captor.capture());
         assertThat(captor.getValue()).containsExactly("AAPL", "MSFT");
+    }
+
+    @Test
+    void getStockPriceHistoryDefaultsToNinetyDays() {
+        when(marketDataService.getPriceHistory("AAPL", 90))
+                .thenReturn(List.of(StockPriceHistoryPointResponse.builder().build()));
+
+        List<StockPriceHistoryPointResponse> history = tools.getStockPriceHistory("AAPL", null);
+
+        assertThat(history).hasSize(1);
+        verify(marketDataService).getPriceHistory("AAPL", 90);
+    }
+
+    @Test
+    void getStockPriceHistoryDelegatesWithProvidedDays() {
+        when(marketDataService.getPriceHistory("AAPL", 30))
+                .thenReturn(List.of());
+
+        tools.getStockPriceHistory("AAPL", 30);
+
+        verify(marketDataService).getPriceHistory("AAPL", 30);
     }
 }
